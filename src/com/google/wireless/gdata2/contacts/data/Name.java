@@ -18,6 +18,7 @@ public class Name  {
   private String givenNameYomi;
   private String familyNameYomi;
   private String additionalNameYomi;
+  private String fullNameYomi;
 
   /**
    * default empty constructor
@@ -144,12 +145,26 @@ public class Name  {
   public String getGivenNameYomi() {
       return this.givenNameYomi;
   }
-  
+
   /**
    * Setter for givenNameYomi, Phonetic representation
    */
   public void setGivenNameYomi(String givenNameYomi) {
     this.givenNameYomi = givenNameYomi;
+  }
+
+  /**
+   * Getter for fullNameYomi, Phonetic representation
+   */
+  public String getFullNameYomi() {
+      return this.fullNameYomi;
+  }
+
+  /**
+   * Setter for fullNameYomi, Phonetic representation
+   */
+  public void setFullNameYomi(String fullNameYomi) {
+      this.fullNameYomi = fullNameYomi;
   }
 
   public void toString(StringBuffer sb) {
@@ -163,5 +178,6 @@ public class Name  {
     if (givenNameYomi != null) sb.append(" givenNameYomi:").append(givenNameYomi);
     if (familyNameYomi != null) sb.append(" familyNameYomi:").append(familyNameYomi);
     if (additionalNameYomi != null) sb.append(" additionalNameYomi:").append(additionalNameYomi);
+    if (fullNameYomi != null) sb.append(" fullNameYomi:").append(fullNameYomi);
   }
 }

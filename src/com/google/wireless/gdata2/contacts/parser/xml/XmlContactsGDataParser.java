@@ -577,6 +577,8 @@ public class XmlContactsGDataParser extends XmlGDataParser {
         String tag = XmlUtils.nextDirectChildTag(parser, depth);
         if (tag == null) break;
         if (XmlNametable.GD_NAME_GIVENNAME.equals(tag)) {
+          element.setGivenNameYomi(
+              parser.getAttributeValue(null /* ns */, XmlNametable.GD_NAME_YOMI));
           element.setGivenName(XmlUtils.extractChildText(parser));
         } else if (XmlNametable.GD_NAME_ADDITIONALNAME.equals(tag)) {
           element.setAdditionalNameYomi(
@@ -591,6 +593,8 @@ public class XmlContactsGDataParser extends XmlGDataParser {
         } else if (XmlNametable.GD_NAME_SUFFIX.equals(tag)) {
           element.setNameSuffix(XmlUtils.extractChildText(parser));
         } else if (XmlNametable.GD_NAME_FULLNAME.equals(tag)) {
+          element.setFullNameYomi(
+              parser.getAttributeValue(null /* ns */, XmlNametable.GD_NAME_YOMI));
           element.setFullName(XmlUtils.extractChildText(parser));
         }
       }
